@@ -10,11 +10,10 @@ export default async function JobDetails({id}: JobDetailsProps) {
    
     return (
       <div>
-        {job? <>
+        
           <h1>{job.title}</h1>
           <p>{job.description}</p>
-        </>:
-        <p>not found</p>}
+      
        
       </div>
     )

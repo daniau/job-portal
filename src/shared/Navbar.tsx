@@ -11,7 +11,7 @@ export default function Navbar() {
             </li>
             <ul className='flex sm:text-sm md:text-base md:gap-4 gap-1 items-center'>
               <li className='hidden sm:block font-semibold'><Link href="/">Dashboard</Link></li>
-              <li><Link href="/jobs/post"><Button title={"Post a Job"}/></Link></li>
+              <li><Link href="/jobs/post" ><Button title={"Post a Job"}/></Link></li>
             </ul>
           
         </ul>

@@ -1,5 +1,7 @@
 
 // import { URLSearchParams } from 'next/navigation';
+import { notFound } from "next/navigation"
+
 import { Job } from "@/types/job"
 export function apiURL(path:string){
   const base=process.env.API_URL
@@ -15,9 +17,9 @@ export const getJobs = async (title?:string):Promise<Job[]> => {
   }
 
  const response = await fetch(url);
- if(response.status===404&&q) return []
+ if(response.status===404 && q) return []
   if (!response.ok) {
-    throw new Error(`Failed to fetch job:${response.statusText}`);
+    throw new Error(`Failed to fetch jobs:${response.statusText}`);
   }
   return response.json();
  
@@ -26,6 +28,8 @@ export const getJobs = async (title?:string):Promise<Job[]> => {
 export const getJobById = async (id: string) => {
   const url=apiURL("/jobs")
   const response=await fetch(`${url}/${id}`)
+  console.log(response.status);
+  if (response.status === 404) notFound()
   if (!response.ok) {
     throw new Error(`Failed to fetch job:${response.statusText}`);
   }
